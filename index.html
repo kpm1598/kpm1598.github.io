@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Kasim Patel — Portfolio</title>
+<meta name="description" content="Kasim Patel, B.Tech CSE (AI & ML) student at Dayananda Sagar University, Bengaluru. Builds AI and web projects, founder of Zentro and Lyric Gifts." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0b0e1a; --bg2:#11162a; --panel:#161c33; --panel2:#1b2340;
+    --ink:#f4f1e8; --muted:#a7adc4; --faint:#6f7694;
+    --amber:#ffb43a; --amber2:#ff8a3d; --teal:#2dd4bf; --pink:#fb7185;
+    --line:rgba(244,241,232,.12);
+    --radius:20px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button,a{min-height:2.25rem}
+  a{color:var(--amber)}
+  ::selection{background:var(--amber);color:#14100a}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:56px 0 0;overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(255,138,61,.16), transparent 60%),
+      radial-gradient(760px 520px at 8% 0%, rgba(45,212,191,.10), transparent 60%),
+      linear-gradient(180deg,#0d1122 0%,var(--bg) 100%);
+  }
+  .stars{position:absolute;inset:0;pointer-events:none;opacity:.85}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:.95}}
+  .hero-inner{position:relative}
+  .hello{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+  .hello b{color:var(--amber)}
+  h1.name{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(3.4rem,13vw,8.5rem);line-height:.92;letter-spacing:-.01em;
+    margin:0;text-transform:uppercase;
+  }
+  h1.name .outline{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  h1.name .dot{color:var(--amber);-webkit-text-stroke:0}
+  .role{margin:22px 0 0;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:640px}
+  .role strong{color:var(--ink);font-weight:700}
+  .role .hl{color:var(--amber);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;
+    font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid var(--line);
+    color:var(--ink);background:rgba(244,241,232,.05);transition:transform .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);background:rgba(244,241,232,.1)}
+  .btn.primary{background:var(--amber);color:#1a1206;border-color:var(--amber)}
+  .btn.primary:hover{background:#ffc15e}
+  .btn svg{width:18px;height:18px;flex:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:38px 0 0}
+  .stat{background:rgba(17,22,42,.82);padding:18px 16px}
+  .stat .n{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;line-height:1}
+  .stat .n em{font-style:normal;color:var(--amber)}
+  .stat .l{color:var(--muted);font-size:.85rem;margin-top:6px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .marquee{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:12px 0;white-space:nowrap;background:rgba(17,22,42,.55)}
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite;
+    font-family:"JetBrains Mono",monospace;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .marquee-track b{color:var(--amber);font-weight:700}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- ROOM ---------- */
+  section.room-sec{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;margin:0;line-height:1.05}
+  h2 .hl{color:var(--amber)}
+  .sec-sub{color:var(--muted);margin:10px 0 0;max-width:560px}
+  .hint{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);
+    border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:8px 14px;white-space:nowrap}
+
+  .room{
+    position:relative;margin-top:26px;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.03);
+    aspect-ratio:800/520;background:#141a2e;
+  }
+  .room svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hotspot{
+    position:absolute;transform:translate(-50%,-50%);z-index:3;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 14px 9px 10px;border-radius:999px;cursor:pointer;
+    background:rgba(11,14,26,.82);color:var(--ink);
+    border:1px solid rgba(244,241,232,.28);
+    font-family:"Public Sans",sans-serif;font-size:.86rem;font-weight:700;
+    backdrop-filter:blur(4px);transition:transform .15s ease,background .15s ease,border-color .15s ease;
+    min-height:44px;white-space:nowrap;
+  }
+  .hotspot:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--amber)}
+  .hotspot:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .hotspot .pin{position:relative;width:14px;height:14px;border-radius:50%;background:var(--amber);flex:none}
+  .hotspot .pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+    border:2px solid rgba(255,180,58,.65);animation:pulse 1.9s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.25);opacity:0}}
+  .hotspot.active{background:var(--amber);color:#1a1206;border-color:var(--amber)}
+  .hotspot.active .pin{background:#1a1206}
+  .hotspot.active .pin::after{border-color:rgba(26,18,6,.5)}
+  @media(max-width:640px){
+    .room{aspect-ratio:4/3.4}
+    .hotspot{font-size:.74rem;padding:7px 10px 7px 8px;gap:6px;min-height:40px}
+    .hotspot .pin{width:11px;height:11px}
+  }
+
+  .pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .pill{
+    padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;
+    background:transparent;color:var(--muted);border:1px solid var(--line);
+    font-family:"Public Sans",sans-serif;font-size:.92rem;font-weight:600;
+    transition:all .15s ease;
+  }
+  .pill:hover{color:var(--ink);border-color:rgba(244,241,232,.4)}
+  .pill.active{background:var(--ink);color:#10131f;border-color:var(--ink)}
+  .pill:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+  /* ---------- PANEL ---------- */
+  .panel{
+    margin-top:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,38px);
+  }
+  .panel.swap{animation:swap .32s ease}
+  @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .panel .kicker{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+  .panel h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin:0 0 10px;line-height:1.08}
+  .panel .lede{color:var(--muted);max-width:700px;margin:0 0 24px;font-size:1.02rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .grid.two{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:rgba(11,14,26,.5);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);border:1px solid rgba(255,180,58,.45);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .card .tag.teal{color:var(--teal);border-color:rgba(45,212,191,.45)}
+  .card .tag.pink{color:var(--pink);border-color:rgba(251,113,133,.45)}
+  .card h4{margin:0 0 7px;font-size:1.12rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .card .price{margin-top:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;color:var(--ink)}
+  .card .price small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.83rem;color:var(--muted);margin-top:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;background:rgba(11,14,26,.5)}
+  .note{margin-top:20px;border:1px dashed rgba(244,241,232,.25);border-radius:16px;padding:16px 18px;color:var(--muted);font-size:.94rem}
+  .note strong{color:var(--ink)}
+  .contact-rows{display:grid;gap:12px;max-width:640px}
+  .crow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    background:rgba(11,14,26,.5);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .crow .what{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .crow .val{font-weight:700;font-size:1.02rem}
+  .crow a.val{text-decoration:none}
+  .crow a.val:hover{text-decoration:underline}
+
+  footer{padding:56px 0 44px;margin-top:56px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+  .foot .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--ink);font-size:1.15rem}
+  .foot a{font-weight:600;text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .marquee-track,.stars i,.hotspot .pin::after{animation:none}
+    .panel.swap{animation:none}
+    .btn,.hotspot{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="hello">// Hello, I'm</p>
+    <h1 class="name">Kasim<span class="outline">Patel<span class="dot">.</span></span></h1>
+    <p class="role">
+      <strong>B.Tech CSE (AI &amp; ML)</strong> student at <strong>Dayananda Sagar University, Bengaluru</strong>.
+      I build <span class="hl">AI &amp; web projects</span>, and run two small businesses —
+      <strong>Zentro</strong> and <strong>Lyric Gifts</strong>.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#room">Enter my room
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/kpm1598" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+        github.com/kpm1598
+      </a>
+    </div>
+
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><div class="n">7<em>+</em></div><div class="l">Projects built — hackathons, apps &amp; websites</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Businesses running — Zentro &amp; Lyric Gifts</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Certificates &amp; badges earned</div></div>
+      <div class="stat"><div class="n">DSU</div><div class="l">Dayananda Sagar University, Bengaluru</div></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <span class="marquee-track" id="marquee"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="room-sec" id="room">
+    <div class="sec-head">
+      <div>
+        <h2>Welcome to <span class="hl">my room</span></h2>
+        <p class="sec-sub">Everything here is clickable. Tap the laptop, the shelf, the gift boxes — each object opens a part of my story.</p>
+      </div>
+      <span class="hint">Tap an object ↓</span>
+    </div>
+
+    <div class="room" role="group" aria-label="Interactive room — choose a section">
+      <!-- Hand-drawn room scene -->
+      <svg class="scene" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a2140"/><stop offset="1" stop-color="#131936"/>
+          </linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a2138"/><stop offset="1" stop-color="#1c1628"/>
+          </linearGradient>
+          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0f2b33"/><stop offset="1" stop-color="#123a2e"/>
+          </linearGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffb43a" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#ffb43a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#cfe4ff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#cfe4ff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="800" height="520" fill="url(#wall)"/>
+        <polygon points="0,392 800,392 800,520 0,520" fill="url(#floor)"/>
+        <line x1="0" y1="392" x2="800" y2="392" stroke="#0b0e1a" stroke-width="3"/>
+        <!-- floor boards -->
+        <g stroke="#ffffff" stroke-opacity=".045" stroke-width="2">
+          <line x1="120" y1="392" x2="40" y2="520"/><line x1="300" y1="392" x2="260" y2="520"/>
+          <line x1="480" y1="392" x2="480" y2="520"/><line x1="660" y1="392" x2="710" y2="520"/>
+        </g>
+
+        <!-- string lights -->
+        <path d="M-10 34 Q 200 92 400 40 T 810 30" fill="none" stroke="#0b0e1a" stroke-width="2.5"/>
+        <g>
+          <circle cx="70" cy="52" r="6" fill="#ffb43a"/><circle cx="160" cy="66" r="6" fill="#2dd4bf"/>
+          <circle cx="255" cy="62" r="6" fill="#fb7185"/><circle cx="350" cy="48" r="6" fill="#ffb43a"/>
+          <circle cx="455" cy="44" r="6" fill="#2dd4bf"/><circle cx="560" cy="50" r="6" fill="#ffb43a"/>
+          <circle cx="665" cy="48" r="6" fill="#fb7185"/><circle cx="755" cy="38" r="6" fill="#2dd4bf"/>
+        </g>
+
+        <!-- window (About) -->
+        <g>
+          <circle cx="165" cy="165" r="130" fill="url(#moonGlow)"/>
+          <rect x="58" y="66" width="214" height="216" rx="14" fill="#0a1024" stroke="#3a3350" stroke-width="10"/>
+          <line x1="165" y1="66" x2="165" y2="282" stroke="#3a3350" stroke-width="7"/>
+          <line x1="58" y1="174" x2="272" y2="174" stroke="#3a3350" stroke-width="7"/>
+          <circle cx="222" cy="112" r="21" fill="#f4f1e8"/>
+          <circle cx="214" cy="106" r="18" fill="#0a1024"/>
+          <g fill="#ffffff">
+            <circle cx="95" cy="100" r="2.4"/><circle cx="130" cy="140" r="1.8"/><circle cx="88" cy="205" r="2"/>
+            <circle cx="205" cy="215" r="2.2"/><circle cx="240" cy="250" r="1.7"/><circle cx="120" cy="248" r="1.6"/>
+            <circle cx="192" cy="150" r="1.6"/><circle cx="245" cy="180" r="1.9"/>
+          </g>
+          <!-- city skyline -->
+          <path d="M63 282 V238 h26 v-16 h20 v30 h24 v-38 h22 v24 h26 v-14 h20 v20 h24 v-30 h22 v88 Z" fill="#131b38"/>
+          <g fill="#ffb43a">
+            <rect x="72" y="250" width="5" height="6"/><rect x="98" y="232" width="5" height="6"/>
+            <rect x="140" y="226" width="5" height="6"/><rect x="168" y="248" width="5" height="6"/>
+            <rect x="212" y="238" width="5" height="6"/><rect x="238" y="256" width="5" height="6"/>
+          </g>
+          <rect x="48" y="282" width="234" height="12" rx="5" fill="#453a5e"/>
+        </g>
+
+        <!-- poster -->
+        <g transform="rotate(-2 425 140)">
+          <rect x="348" y="74" width="154" height="132" rx="8" fill="#f4f1e8"/>
+          <rect x="360" y="86" width="130" height="108" rx="5" fill="#141a2e"/>
+          <text x="425" y="122" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="25" fill="#ffb43a">BUILD.</text>
+          <text x="425" y="150" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="25" fill="#f4f1e8">SHIP.</text>
+          <text x="425" y="178" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="25" fill="#2dd4bf">LEARN.</text>
+        </g>
+
+        <!-- shelf (Certificates) -->
+        <g>
+          <rect x="578" y="96" width="186" height="12" rx="5" fill="#5a4360"/>
+          <rect x="578" y="196" width="186" height="12" rx="5" fill="#5a4360"/>
+          <!-- books top shelf -->
+          <rect x="592" y="52" width="17" height="44" rx="3" fill="#fb7185"/>
+          <rect x="612" y="46" width="17" height="50" rx="3" fill="#2dd4bf"/>
+          <rect x="632" y="56" width="15" height="40" rx="3" fill="#ffb43a"/>
+          <rect x="650" y="50" width="16" height="46" rx="3" fill="#818cf8"/>
+          <!-- trophy -->
+          <g>
+            <path d="M706 52 h44 l-5 30 a17 17 0 0 1 -34 0 Z" fill="#ffb43a"/>
+            <path d="M706 58 q-16 2 -12 16 q3 11 16 10 M750 58 q16 2 12 16 q-3 11 -16 10" fill="none" stroke="#ffb43a" stroke-width="5"/>
+            <rect x="722" y="96" width="12" height="0" fill="#ffb43a"/>
+            <rect x="716" y="88" width="24" height="8" rx="2" fill="#d98a1f"/>
+            <path d="M728 60 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8-3.6 -6.8 3.6 1.3-7.5 -5.5-5.3 7.6-1 Z" fill="#fff3d6"/>
+          </g>
+          <!-- framed certificates bottom shelf -->
+          <rect x="596" y="140" width="62" height="56" rx="5" fill="#f4f1e8"/>
+          <rect x="604" y="148" width="46" height="40" rx="3" fill="#1b2340"/>
+          <circle cx="627" cy="163" r="8" fill="none" stroke="#ffb43a" stroke-width="3"/>
+          <rect x="613" y="177" width="28" height="4" rx="2" fill="#a7adc4"/>
+          <rect x="672" y="140" width="62" height="56" rx="5" fill="#f4f1e8"/>
+          <rect x="680" y="148" width="46" height="40" rx="3" fill="#1b2340"/>
+          <path d="M703 155 l3 6.4 7 .9 -5.1 4.9 1.2 6.9 -6.1-3.3 -6.1 3.3 1.2-6.9 -5.1-4.9 7-.9 Z" fill="#2dd4bf"/>
+          <rect x="689" y="177" width="28" height="4" rx="2" fill="#a7adc4"/>
+        </g>
+
+        <!-- hanging lamp -->
+        <g>
+          <circle cx="425" cy="300" r="190" fill="url(#lampGlow)"/>
+          <line x1="425" y1="0" x2="425" y2="34" stroke="#0b0e1a" stroke-width="4"/>
+          <path d="M392 66 L425 30 L458 66 Z" fill="#2b3358"/>
+          <circle cx="425" cy="68" r="8" fill="#ffd98a"/>
+        </g>
+
+        <!-- rug -->
+        <ellipse cx="425" cy="486" rx="238" ry="30" fill="#232a4d"/>
+        <ellipse cx="425" cy="486" rx="178" ry="21" fill="#2b3358"/>
+
+        <!-- plant -->
+        <g>
+          <path d="M96 452 h64 l-8 54 h-48 Z" fill="#c2410c"/>
+          <rect x="92" y="440" width="72" height="14" rx="5" fill="#9a3412"/>
+          <g stroke="#2dd4bf" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M128 442 Q 100 396 76 388"/><path d="M128 442 Q 128 390 116 366"/>
+            <path d="M128 442 Q 156 398 182 392"/><path d="M128 442 Q 142 402 150 378"/>
+          </g>
+          <g fill="#2dd4bf">
+            <ellipse cx="72" cy="386" rx="15" ry="8" transform="rotate(-32 72 386)"/>
+            <ellipse cx="114" cy="360" rx="15" ry="8" transform="rotate(-70 114 360)"/>
+            <ellipse cx="186" cy="390" rx="15" ry="8" transform="rotate(28 186 390)"/>
+            <ellipse cx="152" cy="372" rx="14" ry="8" transform="rotate(-48 152 372)"/>
+          </g>
+        </g>
+
+        <!-- desk -->
+        <g>
+          <rect x="228" y="348" width="400" height="16" rx="6" fill="#6b4a3f"/>
+          <rect x="228" y="348" width="400" height="6" rx="3" fill="#855c4c"/>
+          <rect x="248" y="364" width="16" height="122" fill="#4c342c"/>
+          <rect x="592" y="364" width="16" height="122" fill="#4c342c"/>
+          <rect x="520" y="372" width="88" height="52" rx="6" fill="#54382f"/>
+          <rect x="552" y="392" width="24" height="6" rx="3" fill="#ffb43a"/>
+        </g>
+
+        <!-- laptop (Projects) -->
+        <g>
+          <rect x="356" y="240" width="152" height="102" rx="10" fill="#0d1122" stroke="#3d466e" stroke-width="4"/>
+          <rect x="366" y="250" width="132" height="82" rx="6" fill="url(#screen)"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11">
+            <text x="376" y="270" fill="#2dd4bf">const kasim = {</text>
+            <text x="386" y="288" fill="#f4f1e8">builds: "AI + web",</text>
+            <text x="386" y="306" fill="#ffb43a">ships: true</text>
+            <text x="376" y="324" fill="#2dd4bf">};</text>
+          </g>
+          <polygon points="344,348 520,348 536,364 328,364" fill="#232a4d"/>
+          <rect x="404" y="352" width="56" height="6" rx="3" fill="#3d466e"/>
+        </g>
+
+        <!-- phone (Contact) -->
+        <g transform="rotate(-8 292 318)">
+          <rect x="272" y="282" width="42" height="70" rx="9" fill="#0d1122" stroke="#3d466e" stroke-width="3.5"/>
+          <rect x="278" y="292" width="30" height="44" rx="4" fill="#173a34"/>
+          <circle cx="293" cy="311" r="8" fill="#2dd4bf"/>
+          <path d="M288 311 q5 -6 10 0 q-5 5 -10 0" fill="#0d1122"/>
+          <rect x="286" y="342" width="14" height="4" rx="2" fill="#3d466e"/>
+          <!-- ringing arcs -->
+          <path d="M262 296 q-10 14 0 28 M324 296 q10 14 0 28" fill="none" stroke="#ffb43a" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- mug -->
+        <g>
+          <rect x="540" y="316" width="34" height="32" rx="6" fill="#fb7185"/>
+          <path d="M574 324 q16 4 0 18" fill="none" stroke="#fb7185" stroke-width="6"/>
+          <path d="M550 306 q4 -7 0 -13 M563 306 q4 -7 0 -13" fill="none" stroke="#a7adc4" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+        </g>
+
+        <!-- chair -->
+        <g>
+          <rect x="386" y="404" width="92" height="66" rx="16" fill="#2b3358"/>
+          <rect x="398" y="416" width="68" height="42" rx="11" fill="#333d6b"/>
+          <rect x="380" y="466" width="104" height="14" rx="7" fill="#232a4d"/>
+          <rect x="424" y="480" width="16" height="26" fill="#171d36"/>
+          <path d="M392 510 h80" stroke="#171d36" stroke-width="9" stroke-linecap="round"/>
+        </g>
+
+        <!-- gift boxes (Business) -->
+        <g>
+          <rect x="646" y="430" width="104" height="72" rx="8" fill="#7c2d4e"/>
+          <rect x="638" y="414" width="120" height="24" rx="8" fill="#9d3a63"/>
+          <rect x="690" y="414" width="16" height="88" fill="#ffb43a"/>
+          <path d="M698 414 q-30 -30 -42 -12 q-10 16 42 12 M698 414 q30 -30 42 -12 q10 16 -42 12" fill="none" stroke="#ffb43a" stroke-width="7"/>
+          <rect x="668" y="352" width="66" height="52" rx="7" fill="#0f766e"/>
+          <rect x="662" y="340" width="78" height="18" rx="7" fill="#14b8a6"/>
+          <rect x="694" y="340" width="14" height="64" fill="#f4f1e8"/>
+          <!-- little shop sign -->
+          <g transform="rotate(4 712 306)">
+            <rect x="662" y="282" width="102" height="40" rx="9" fill="#ffb43a"/>
+            <text x="713" y="309" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="19" fill="#1a1206">OPEN</text>
+          </g>
+        </g>
+      </svg>
+
+      <button class="hotspot" data-sec="about" style="left:20.5%;top:33%" aria-pressed="false"><span class="pin"></span>About me</button>
+      <button class="hotspot" data-sec="projects" style="left:54%;top:57%" aria-pressed="true"><span class="pin"></span>Projects</button>
+      <button class="hotspot" data-sec="certs" style="left:83%;top:27%" aria-pressed="false"><span class="pin"></span>Certificates</button>
+      <button class="hotspot" data-sec="business" style="left:86%;top:84%" aria-pressed="false"><span class="pin"></span>Business</button>
+      <button class="hotspot" data-sec="contact" style="left:34%;top:71%" aria-pressed="false"><span class="pin"></span>Contact</button>
+    </div>
+
+    <nav class="pills" aria-label="Portfolio sections">
+      <button class="pill" data-sec="about">About me</button>
+      <button class="pill active" data-sec="projects">Projects</button>
+      <button class="pill" data-sec="certs">Certificates</button>
+      <button class="pill" data-sec="business">Business</button>
+      <button class="pill" data-sec="contact">Contact</button>
+    </nav>
+
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <noscript><p style="color:var(--muted);margin-top:16px">Turn on JavaScript to explore the room, or find me on <a href="https://github.com/kpm1598">github.com/kpm1598</a>.</p></noscript>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="big">Kasim Patel</div>
+      <div>B.Tech CSE (AI &amp; ML) · Dayananda Sagar University, Bengaluru</div>
+    </div>
+    <div>
+      <a href="https://github.com/kpm1598" target="_blank" rel="noopener">GitHub — kpm1598</a><br>
+      <span>LinkedIn — khasim-patel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* hero stars */
+  var stars=document.getElementById('stars'), html='';
+  for(var i=0;i<70;i++){
+    html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*70).toFixed(1)+
+          '%;animation-delay:'+(Math.random()*3.4).toFixed(2)+'s"></i>';
+  }
+  stars.innerHTML=html;
+
+  /* marquee */
+  var items=['AI Products','Websites','Hackathons','Zentro','Lyric Gifts','Python','Java','Bengaluru'];
+  var seq=items.map(function(t){return '<b>✦</b>&nbsp; '+t+' &nbsp;&nbsp;';}).join('');
+  document.getElementById('marquee').innerHTML=seq+seq;
+
+  var SECTIONS={
+    about:{
+      kicker:'The window · Bengaluru nights',
+      title:'Student by day, builder by night',
+      lede:'I\'m Kasim Patel, a B.Tech CSE (AI & ML) student at Dayananda Sagar University in Bengaluru. I learn by building — hackathon projects, apps for real problems, and two small businesses I run myself.',
+      body:
+        '<div class="grid two">'+
+          '<div class="card"><span class="tag">Education</span><h4>Dayananda Sagar University</h4>'+
+          '<p>B.Tech in Computer Science &amp; Engineering (AI &amp; ML), Bengaluru.</p></div>'+
+          '<div class="card"><span class="tag teal">What I do</span><h4>AI &amp; web products</h4>'+
+          '<p>From hackathon builds to websites local businesses actually use — I like shipping things people can touch.</p></div>'+
+        '</div>'+
+        '<h4 style="margin:26px 0 12px;font-family:\'Bricolage Grotesque\',sans-serif">In my toolbox</h4>'+
+        '<div class="chips"><span class="chip">Python</span><span class="chip">Java</span>'+
+        '<span class="chip">AI products</span><span class="chip">Websites</span>'+
+        '<span class="chip">WhatsApp booking systems</span><span class="chip">Hackathons</span></div>'+
+        '<div class="note"><strong>Honest note:</strong> I\'m still a student and still learning. Everything on this page is work I actually did — team projects say so, and nothing here is padded.</div>'
+    },
+    projects:{
+      kicker:'The laptop · where it happens',
+      title:'Things I\'ve built',
+      lede:'Hackathon builds, team projects and personal apps. Most of my code lives on GitHub — come see how it\'s made.',
+      body:
+        '<div class="grid">'+
+          card('Hackathon · Team Tech Vedas','LabhSetu','A hackathon project that helps people discover government schemes they can actually benefit from. Currently being revived and rebuilt bigger.')+
+          card('App','Attendance Tracker','An app that tracks class attendance and shows exactly where you stand against the 75% line — built because I needed it myself.')+
+          card('NASA Space Apps · Team BlackCat','Space Apps project','Built with Team BlackCat for the NASA Space Apps Challenge — a platform working with MODIS–VIIRS satellite data.')+
+          card('Team mini-project','Smart Warehouse AI','A team mini-project applying AI ideas to warehouse management, built and presented with my classmates.')+
+          card('Website','Project Ideas','A website for sharing and discovering project ideas — students post ideas, others find something worth building.')+
+          card('Personal build','SkillTrack','One of my personal builds — tracking skills and progress as I learn. Code and details on my GitHub.')+
+          card('Personal build','CleanOS','Another personal build from my GitHub. Ask me about it — I love talking through how my projects work.')+
+        '</div>'+
+        '<div class="note"><strong>Also on my desk — Aarohi (PATEL-AI):</strong> a local AI assistant built by ChatGPT that I test and debug. I won\'t claim I built her; keeping her running well is my part.</div>'+
+        '<p style="margin:22px 0 0"><a class="btn primary" href="https://github.com/kpm1598" target="_blank" rel="noopener">See the code on GitHub →</a></p>'
+    },
+    certs:{
+      kicker:'The shelf · proof of work',
+      title:'Certificates & badges',
+      lede:'Seven certificates and badges so far, all earned free — courses, workshops and hackathons. The shelf is still growing.',
+      body:
+        '<div class="grid">'+
+          cert('Anthropic','Claude Code 101','Anthropic\'s own course on building with Claude Code — completed with its public badge.')+
+          cert('NVIDIA','AI for All','NVIDIA\'s introduction to AI — finished with a 100% quiz score.')+
+          cert('HackerRank','Java (Basic)','HackerRank skill certificate for Java fundamentals.')+
+          cert('Hackathon','TECH VEDAS – AARAMBH','Certificate from the Aarambh hackathon, where my team built LabhSetu.')+
+          cert('DSU Workshop','VISIONVERSE','Computer Vision workshop at Dayananda Sagar University.')+
+          cert('Google','Nano Banana','Google\'s Nano Banana course badge.')+
+          cert('Hackathon','AMC HackAttack','HackAttack hackathon certificate.')+
+        '</div>'
+    },
+    business:{
+      kicker:'The gift boxes · open for business',
+      title:'Two businesses, run by me',
+      lede:'No fake clients, no invented testimonials — just two real small businesses I\'m building from Bengaluru while I study.',
+      body:
+        '<div class="grid two">'+
+          '<div class="card"><span class="tag">Web studio · Bengaluru</span><h4>Zentro</h4>'+
+          '<p>Websites with WhatsApp booking for local salons, clinics and shops — customers book on WhatsApp, the business pays no commission. Small focused team, and I personally handle your project and support.</p>'+
+          '<div class="price">₹7,999 launch<small>+ ₹999/month care, first month free · delivered in 7 days</small></div></div>'+
+          '<div class="card"><span class="tag pink">Custom photo gifts</span><h4>Lyric Gifts</h4>'+
+          '<p>Your photos, printed on gifts people actually keep — photo mugs, magic mugs, keychains and mousepads. Designed, printed, packed and delivered by me.</p>'+
+          '<div class="price">DM for catalogue<small>Message me for designs and prices</small></div></div>'+
+        '</div>'+
+        '<div class="note"><strong>Local business in Bengaluru?</strong> If your salon, clinic or shop needs a website with WhatsApp booking, that\'s exactly what Zentro does. Reach me through the Contact corner of this room.</div>'
+    },
+    contact:{
+      kicker:'The phone · it\'s ringing',
+      title:'Let\'s talk',
+      lede:'Want to see my code, talk about a project, or get a website for your business? These are the fastest ways to reach me.',
+      body:
+        '<div class="contact-rows">'+
+          '<div class="crow"><div><div class="what">GitHub</div><a class="val" href="https://github.com/kpm1598" target="_blank" rel="noopener">github.com/kpm1598</a></div><span style="color:var(--muted);font-size:.9rem">All my projects &amp; code</span></div>'+
+          '<div class="crow"><div><div class="what">LinkedIn</div><div class="val">khasim-patel</div></div><span style="color:var(--muted);font-size:.9rem">Certificates &amp; updates</span></div>'+
+          '<div class="crow"><div><div class="what">Based in</div><div class="val">Bengaluru, India</div></div><span style="color:var(--muted);font-size:.9rem">Dayananda Sagar University</span></div>'+
+        '</div>'+
+        '<div class="note">Building something, hiring an intern, or running a local business that needs a website? <strong>Start with GitHub or LinkedIn</strong> — I read everything myself.</div>'
+    }
+  };
+
+  function card(tag,title,text){
+    return '<div class="card"><span class="tag">'+tag+'</span><h4>'+title+'</h4><p>'+text+'</p></div>';
+  }
+  function cert(tag,title,text){
+    return '<div class="card"><span class="tag teal">'+tag+'</span><h4>'+title+'</h4><p>'+text+'</p></div>';
+  }
+
+  var panel=document.getElementById('panel');
+  var controls=[].slice.call(document.querySelectorAll('[data-sec]'));
+
+  function show(key,scroll){
+    var s=SECTIONS[key]; if(!s) return;
+    panel.innerHTML='<p class="kicker">'+s.kicker+'</p><h3>'+s.title+'</h3><p class="lede">'+s.lede+'</p>'+s.body;
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+    controls.forEach(function(c){
+      var on=c.getAttribute('data-sec')===key;
+      c.classList.toggle('active',on);
+      if(c.classList.contains('hotspot')) c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(scroll){
+      var y=panel.getBoundingClientRect().top+window.pageYOffset-16;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+
+  controls.forEach(function(c){
+    c.addEventListener('click',function(){
+      show(c.getAttribute('data-sec'), c.classList.contains('hotspot'));
+    });
+  });
+
+  show('projects',false);
+})();
+</script>
+</body>
+</html>
